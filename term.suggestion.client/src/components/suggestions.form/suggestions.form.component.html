@@ -1,0 +1,34 @@
+<div>
+  <h2>Recherche de suggestions</h2>
+
+  <form [formGroup]="suggestionForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="term">Terme de recherche</label>
+      <input type="text" id="term" formControlName="term" />
+    </div>
+
+    <div class="form-group">
+      <label for="term">Suggestions (utiliser , comme séparateur)</label>
+      <input type="text" id="term" formControlName="suggestions" />
+    </div>
+
+    <div class="form-group">
+      <label for="term">Nombre de résultats</label>
+      <input type="text" id="term" formControlName="numberOfChoices" />
+    </div>
+
+    <div class="form-group">
+      <button type="submit">Rechercher</button>
+    </div>
+  </form>
+  @if(results.length > 0){
+  <h3>Résultats ({{ results.length }})</h3>
+
+  @for (result of results; track $index) {
+  <div>
+    {{ result }}
+  </div>
+  } } @if(results.length === 0){
+  <div>Aucun résultat trouvé</div>
+  }
+</div>
