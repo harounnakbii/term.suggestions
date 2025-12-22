@@ -15,10 +15,7 @@ string[] suggestions = new string[]
 
 int numberOfSuggestions = 2;
 
-ISuggestionBuilder builder = new SuggestionBuilder()
-    .WithTerm(term)
-    .WithSuggestions(suggestions)
-    .WithNumberOfSuggestions(numberOfSuggestions);
+ISuggestionBuilder builder = new SuggestionBuilder();
 
 IScoringService scoringService = new ScoringService(builder);
 

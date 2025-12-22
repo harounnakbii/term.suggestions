@@ -35,6 +35,12 @@
             "gras",
             "eeeeerox"}, 3, new string[] { "gros", "agrosssssssss", "gras"
             }),
+            InlineData("gras", new string[] {
+            "gros",
+            "agrosssssssss",
+            "gras",
+            "eeeeerox"}, 2, new string[] { "gras", "gros"
+            }),
             ]
 
         public void When_Bulding_Suggstion_Should_Have_Expected_Results(string term, string[] suggetions, int numberOfSuggestions, string[] exptedResults)
