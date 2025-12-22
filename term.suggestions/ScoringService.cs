@@ -11,7 +11,7 @@
         {
             ValidateInputs(term, choices, numberOfSuggestions);
 
-            var filtredChoices = FilterAndScoreChoices(term, choices, numberOfSuggestions);
+            var filtredChoices = FilterAndScoreChoices(term, choices.Distinct(), numberOfSuggestions);
             return filtredChoices;
         }
 

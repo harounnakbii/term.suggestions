@@ -1,4 +1,9 @@
 <Solution>
+  <Project Path="term.suggestion.client/term.suggestion.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="term.suggestions.api/term.suggestions.api.csproj" Id="662827e9-f070-4fcf-b3fc-6a860a67c3b0" />
   <Project Path="term.suggestions.tests/term.suggestions.tests.csproj" />
   <Project Path="term.suggestions/term.suggestions.csproj" />
 </Solution>
