@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="term.suggestions.tests/term.suggestions.tests.csproj" />
+  <Project Path="term.suggestions/term.suggestions.csproj" />
+</Solution>
