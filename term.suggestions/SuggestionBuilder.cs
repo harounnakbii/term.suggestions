@@ -24,6 +24,11 @@
 
         public IEnumerable<ScoredWord> Build()
         {
+            if(string.IsNullOrEmpty(_term) || _suggestions == null)
+            {
+                return new List<ScoredWord>();
+            }
+
             var termToUse = _term.ToLower();
             var suggestionsToUse = Array.ConvertAll(_suggestions, s => s.ToLower());
             var termWithScore = SuggestionHelper.GetScoredWord(termToUse, suggestionsToUse);
