@@ -7,39 +7,40 @@
         {
             foreach (var suggestion in suggestions)
             {
-                yield return GetNumberOfDifferences(term, suggestion, suggestion, new ScoredWord(term, string.Empty, 0));
+                yield return GetBestScoredWord(term, suggestion);
             }
         }
 
         // find matching by subword
-        static ScoredWord GetNumberOfDifferences(string term, string origne, string suggestion, ScoredWord bestScoredSubWord)
+        static ScoredWord GetBestScoredWord(string term, string suggestion)
         {
-            if (suggestion.Length < term.Length)
+            if(suggestion.Length < term.Length)
             {
-                if (origne.Length < term.Length)
+                return new ScoredWord(suggestion, string.Empty, 0);
+            }
+
+            var bestIdex = 0;
+            int termLength = term.Length;
+            int bestScore = 0;
+
+            for (int i = 0; i <= suggestion.Length - termLength; i++)
+            {
+                var subWord = suggestion.Substring(i, termLength);
+                var currentScore = GetCurrentScore(term, subWord);
+                if (currentScore > bestScore)
                 {
-                    return new ScoredWord(term, origne, 0);
+                    bestScore = currentScore;
+                    bestIdex = i;
                 }
-                return bestScoredSubWord;
+
+                if(bestScore == termLength)
+                {
+                    break; // perfect score foundà
+                }
             }
 
-            ScoredWord currentScoredWord = GetCurrentScoredword(term, origne, suggestion);
-
-            if (currentScoredWord.Score > bestScoredSubWord.Score)
-            {
-                bestScoredSubWord = currentScoredWord;
-            }
-
-            return GetNumberOfDifferences(term, origne, suggestion.Substring(1, suggestion.Length - 1), bestScoredSubWord);
-        }
-
-        private static ScoredWord GetCurrentScoredword(string term, string origne, string suggestion)
-        {
-            var currentSubWord = suggestion.Substring(0, term.Length);
-            var currentScore = GetCurrentScore(term, currentSubWord);
-
-            var currentScoredWord = new ScoredWord(origne, currentSubWord, currentScore);
-            return currentScoredWord;
+            var bestSubWord = bestScore > 0 ? suggestion.Substring(bestIdex, termLength) : string.Empty;
+            return new ScoredWord(suggestion, bestSubWord, bestScore);
         }
 
         static int  GetCurrentScore(string term, string suggestion)
