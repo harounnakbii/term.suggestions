@@ -35,7 +35,7 @@
 
                 if(bestScore == termLength)
                 {
-                    break; // perfect score foundà
+                    break; // perfect score found
                 }
             }
 
